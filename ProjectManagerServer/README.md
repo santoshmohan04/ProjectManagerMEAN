@@ -1,4 +1,4 @@
-# Project Manager Server
+﻿# Project Manager Server
 
 A secure Node.js/Express API for project management with MongoDB.
 
@@ -76,7 +76,7 @@ npm start
 
 ## API Documentation
 
-Access Swagger documentation at `http://localhost:4300/api-docs` when the server is running.
+See the repository [API reference](../API_DOCUMENTATION.md). Swagger UI is currently disabled in src/app.ts.
 
 ## Security Best Practices
 

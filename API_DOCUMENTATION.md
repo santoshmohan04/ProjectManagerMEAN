@@ -1,11 +1,11 @@
-# Project Manager API Documentation
+﻿# Project Manager API Documentation
 
 ## Overview
 This document provides comprehensive API documentation for the ProjectManagerServer backend from a frontend UI perspective. The server is built using Express.js and MongoDB (MEAN stack) and provides RESTful APIs for managing projects, tasks, users, dashboard analytics, and audit trails.
 
 **Base URL:** `http://localhost:4300`
 
-**Swagger Documentation:** Available at `http://localhost:4300/api-docs`
+**Swagger UI:** Currently disabled in `ProjectManagerServer/src/app.ts`; route definitions remain documented in this file.
 
 ---
 
@@ -1308,8 +1308,8 @@ All API responses follow a consistent format:
 ```
 
 ### Key Changes from Legacy Format:
-- `Success` → `success` (lowercase)
-- `Data` → `data` (lowercase)
+- `Success` â†’ `success` (lowercase)
+- `Data` â†’ `data` (lowercase)
 - Added `meta` for pagination info
 - Added `errorCode` and `timestamp` for errors
 - Added optional `message` field
@@ -1604,3 +1604,4 @@ This API provides a complete RESTful interface for managing:
 - MongoDB injection prevention
 
 For real-time updates in the frontend, consider implementing WebSocket connections or polling strategies for critical data updates.
+
