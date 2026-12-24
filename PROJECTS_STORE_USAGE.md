@@ -274,12 +274,12 @@ export enum ProjectStatus {
 The store expects these endpoints:
 
 ```
-GET    /api/projects?page=1&limit=10&search=...&status=...&priority=...
-GET    /api/projects/:id
-POST   /api/projects
-PUT    /api/projects/:id
-DELETE /api/projects/:id
-PATCH  /api/projects/:id/archive
+GET    /projects?page=1&limit=10&search=...&status=...&priority=...
+GET    /projects/:uuid
+POST   /projects
+PUT    /projects/:uuid
+DELETE /projects/:uuid
+PUT    /projects/:uuid  { "isArchived": true }  (archive via project update)
 ```
 
 Response format:

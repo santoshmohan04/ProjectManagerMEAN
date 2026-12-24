@@ -5,7 +5,7 @@ This document provides comprehensive API documentation for the ProjectManagerSer
 
 **Base URL:** `http://localhost:4300`
 
-**Swagger UI:** Currently disabled in `ProjectManagerServer/src/app.ts`; route definitions remain documented in this file.
+**Swagger UI:** Available at `http://localhost:4300/api-docs` while the server is running.
 
 ---
 
@@ -1154,8 +1154,10 @@ GET /tasks?page=1&limit=10&sort=priority:desc&status=IN_PROGRESS&project=0192a1b
 - `entityId`: Entity UUID
 
 **Query Parameters:**
-- `page` (optional): Page number (default: 1)
-- `limit` (optional): Items per page (default: 10, max: 100)
+- `limit` (optional): Items per page (default: 50)
+- `skip` (optional): Number of matching records to skip (default: 0)
+- `startDate` (optional): Inclusive lower audit timestamp bound (ISO 8601)
+- `endDate` (optional): Inclusive upper audit timestamp bound (ISO 8601)
 
 **Frontend Use Case:** View audit trail for specific records
 
@@ -1201,8 +1203,10 @@ GET /tasks?page=1&limit=10&sort=priority:desc&status=IN_PROGRESS&project=0192a1b
 - `userId`: User UUID
 
 **Query Parameters:**
-- `page` (optional): Page number (default: 1)
-- `limit` (optional): Items per page (default: 10, max: 100)
+- `limit` (optional): Items per page (default: 50)
+- `skip` (optional): Number of matching records to skip (default: 0)
+- `startDate` (optional): Inclusive lower audit timestamp bound (ISO 8601)
+- `endDate` (optional): Inclusive upper timestamp bound (ISO 8601)
 
 **Frontend Use Case:** View user activity log
 
@@ -1246,6 +1250,8 @@ GET /tasks?page=1&limit=10&sort=priority:desc&status=IN_PROGRESS&project=0192a1b
 
 **Query Parameters:**
 - `limit` (optional): Number of recent activities to retrieve (default: 50, max: 200)
+- `startDate` (optional): Inclusive lower audit timestamp bound (ISO 8601)
+- `endDate` (optional): Inclusive upper audit timestamp bound (ISO 8601)
 
 **Frontend Use Case:** Display recent activity feed
 

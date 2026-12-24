@@ -47,8 +47,8 @@ Get audit history for a specific entity (PROJECT, TASK, or USER).
 **Query Parameters:**
 - `limit` (number, optional): Maximum records to return (default: 50)
 - `skip` (number, optional): Number of records to skip (default: 0)
-- `startDate` (ISO string, optional): Filter from date
-- `endDate` (ISO string, optional): Filter to date
+- `startDate` (ISO 8601 string, optional): Inclusive lower timestamp bound
+- `endDate` (ISO 8601 string, optional): Inclusive upper timestamp bound
 
 **Response:**
 ```typescript
@@ -64,8 +64,8 @@ Get audit activity for a specific user.
 **Query Parameters:**
 - `limit` (number, optional): Maximum records to return (default: 50)
 - `skip` (number, optional): Number of records to skip (default: 0)
-- `startDate` (ISO string, optional): Filter from date
-- `endDate` (ISO string, optional): Filter to date
+- `startDate` (ISO 8601 string, optional): Inclusive lower timestamp bound
+- `endDate` (ISO 8601 string, optional): Inclusive upper timestamp bound
 
 **Response:**
 ```typescript
@@ -80,6 +80,8 @@ Get recent audit activity across all entities and users.
 
 **Query Parameters:**
 - `limit` (number, optional): Maximum records to return (default: 100, max: 500)
+- `startDate` (ISO 8601 string, optional): Inclusive lower timestamp bound
+- `endDate` (ISO 8601 string, optional): Inclusive upper timestamp bound
 
 **Response:**
 ```typescript
@@ -608,9 +610,8 @@ Potential improvements for future versions:
 - **Check:** Page size matches expected value
 
 ### Issue: Date filter not working
-- **Note:** Backend must support `startDate` and `endDate` query parameters
-- **Check:** Dates are being converted to ISO strings
-- **Check:** Backend is filtering by timestamp field
+- **Check:** Dates are valid ISO 8601 values and `startDate` is not later than `endDate`
+- **Behavior:** Entity history, user activity, and recent activity filter by audit timestamp, including both bounds
 
 ## Conclusion
 

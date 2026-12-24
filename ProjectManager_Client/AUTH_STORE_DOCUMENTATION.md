@@ -2,13 +2,13 @@
 
 ## Overview
 
-Comprehensive authentication state management using NgRx Signal Store with built-in localStorage persistence, automatic state restoration, and reactive auth methods.
+Authentication state is managed with NgRx Signal Store. Login and registration save the returned user and access token in localStorage; the store restores those saved values on app initialization. The API does not currently expose token refresh or a current-user endpoint, so the client uses the stored session until the access token expires. After expiry, protected API requests fail with 401 and the user must log in again.
 
 ## Features
 
 ✅ **Signal-based state management** with NgRx Signals  
-✅ **Automatic localStorage persistence** for tokens and user data  
-✅ **Auto-restore authentication** state on app initialization  
+✅ **LocalStorage persistence** for token and user data on login/register
+✅ **Restore saved authentication state** on app initialization
 ✅ **HTTP interceptor** for automatic token injection  
 ✅ **Route guards** for protected and guest routes  
 ✅ **Reactive auth methods** using rxMethod (no manual subscriptions needed)  
@@ -135,33 +135,7 @@ authStore.logout();
 - Resets state to initial values
 - Navigates to `/login`
 
-### 4. Refresh Token
-
-```typescript
-authStore.refreshToken();
-```
-
-**Use case:** Refresh expired JWT tokens without logging out
-
-**Behavior:**
-- Sends current token to `/auth/refresh` endpoint
-- On success: Updates token in state and localStorage
-- On failure: Logs out user and redirects to login
-
-### 5. Load Current User
-
-```typescript
-authStore.loadCurrentUser();
-```
-
-**Use case:** Fetch fresh user data from `/auth/me` endpoint
-
-**Behavior:**
-- Fetches user data using current token
-- Updates user in state and localStorage
-- On failure: Clears auth state
-
-### 6. Restore Auth State
+### 4. Restore Auth State
 
 ```typescript
 authStore.restoreAuthState();
@@ -351,7 +325,6 @@ The store uses the following localStorage keys:
 - ✅ Saved on successful login/register
 - ✅ Restored on app initialization
 - ✅ Cleared on logout
-- ✅ Cleared on token refresh failure
 
 ---
 
@@ -370,16 +343,9 @@ POST /auth/register
 Body: { firstName, lastName, email, password, employeeId?, role? }
 Response: { success: boolean, data: { user: User, token: string }, message: string }
 
-// Refresh Token
-POST /auth/refresh
-Body: { token: string }
-Response: { success: boolean, data: { token: string }, message: string }
-
-// Get Current User
-GET /auth/me
-Headers: { Authorization: "Bearer <token>" }
-Response: { success: boolean, data: User, message: string }
 ```
+
+The client currently has no refresh-token or current-user endpoint. When the access token expires, protected requests return `401`; the user must log in again. The locally stored user profile is restored as-is until logout or the next login.
 
 ---
 

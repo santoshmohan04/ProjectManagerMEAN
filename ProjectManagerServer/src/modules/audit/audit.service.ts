@@ -14,6 +14,18 @@ export interface AuditLogData {
   userAgent?: string;
 }
 
+export interface AuditDateRange {
+  startDate?: Date;
+  endDate?: Date;
+}
+
+function timestampFilter(dateRange: AuditDateRange = {}): Record<string, Date> | undefined {
+  const timestamp: Record<string, Date> = {};
+  if (dateRange.startDate) timestamp.$gte = dateRange.startDate;
+  if (dateRange.endDate) timestamp.$lte = dateRange.endDate;
+  return Object.keys(timestamp).length > 0 ? timestamp : undefined;
+}
+
 export class AuditService {
   async logActivity(data: AuditLogData): Promise<IAuditLog> {
     try {
@@ -38,9 +50,15 @@ export class AuditService {
     entityType: EntityType,
     entityId: string,
     limit: number = 50,
-    skip: number = 0
+    skip: number = 0,
+    dateRange: AuditDateRange = {}
   ): Promise<IAuditLog[]> {
-    return AuditLog.find({ entityType, entityId })
+    const timestamp = timestampFilter(dateRange);
+    return AuditLog.find({
+      entityType,
+      entityId,
+      ...(timestamp ? { timestamp } : {}),
+    })
       .populate('performedBy', 'firstName lastName email')
       .sort({ timestamp: -1 })
       .limit(limit)
@@ -51,9 +69,14 @@ export class AuditService {
   async getUserActivity(
     userId: mongoose.Types.ObjectId,
     limit: number = 50,
-    skip: number = 0
+    skip: number = 0,
+    dateRange: AuditDateRange = {}
   ): Promise<IAuditLog[]> {
-    return AuditLog.find({ performedBy: userId })
+    const timestamp = timestampFilter(dateRange);
+    return AuditLog.find({
+      performedBy: userId,
+      ...(timestamp ? { timestamp } : {}),
+    })
       .populate('performedBy', 'firstName lastName email')
       .sort({ timestamp: -1 })
       .limit(limit)
@@ -61,8 +84,9 @@ export class AuditService {
       .exec();
   }
 
-  async getRecentActivity(limit: number = 100): Promise<IAuditLog[]> {
-    return AuditLog.find()
+  async getRecentActivity(limit: number = 100, dateRange: AuditDateRange = {}): Promise<IAuditLog[]> {
+    const timestamp = timestampFilter(dateRange);
+    return AuditLog.find(timestamp ? { timestamp } : {})
       .populate('performedBy', 'firstName lastName email')
       .sort({ timestamp: -1 })
       .limit(limit)

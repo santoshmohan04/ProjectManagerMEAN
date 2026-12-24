@@ -119,7 +119,7 @@ src/app/
 **Login/Registration:**
 - JWT-based authentication
 - Token stored in localStorage
-- Automatic token refresh
+- Saved token and user restored on app initialization; expired sessions require login again
 - Role-based access control
 
 **Protected Routes:**
@@ -169,7 +169,7 @@ src/app/
 - Comprehensive task table
 - Filter by status, assignee, priority, project
 - Date range filtering
-- Bulk operations (TODO)
+- Select displayed task rows and bulk change status or priority, or delete selected tasks; each action asks for confirmation
 - Quick actions
 
 **My Tasks:**
@@ -346,14 +346,13 @@ interface ApiResponse<T> {
 **JWT Tokens:**
 - Stored in localStorage as `auth_token`
 - Automatically included in HTTP headers via interceptor
-- Token refresh on 401 responses
-- Automatic logout on token expiration
+- No refresh endpoint is available; a 401 response is passed to the caller
+- The user must sign in again after the access token expires
 
 **Auth Endpoints:**
 - POST `/auth/login` - User login
 - POST `/auth/register` - User registration
-- POST `/auth/logout` - User logout
-- GET `/auth/verify` - Token verification
+- Logout clears the client session locally
 
 ---
 

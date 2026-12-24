@@ -49,6 +49,18 @@ const auditController = new AuditController();
  *           minimum: 0
  *           default: 0
  *         description: Number of records to skip
+ *       - in: query
+ *         name: startDate
+ *         schema:
+ *           type: string
+ *           format: date-time
+ *         description: Inclusive lower timestamp bound (ISO 8601)
+ *       - in: query
+ *         name: endDate
+ *         schema:
+ *           type: string
+ *           format: date-time
+ *         description: Inclusive upper timestamp bound (ISO 8601)
  *     responses:
  *       200:
  *         description: Entity audit history
@@ -138,6 +150,18 @@ router.get('/entity/:entityType/:entityId', auditController.getEntityHistory.bin
  *           minimum: 0
  *           default: 0
  *         description: Number of records to skip
+ *       - in: query
+ *         name: startDate
+ *         schema:
+ *           type: string
+ *           format: date-time
+ *         description: Inclusive lower timestamp bound (ISO 8601)
+ *       - in: query
+ *         name: endDate
+ *         schema:
+ *           type: string
+ *           format: date-time
+ *         description: Inclusive upper timestamp bound (ISO 8601)
  *     responses:
  *       200:
  *         description: User audit activity
@@ -176,6 +200,18 @@ router.get('/user/:userId', auditController.getUserActivity.bind(auditController
  *           maximum: 500
  *           default: 100
  *         description: Maximum number of records to return
+ *       - in: query
+ *         name: startDate
+ *         schema:
+ *           type: string
+ *           format: date-time
+ *         description: Inclusive lower timestamp bound (ISO 8601)
+ *       - in: query
+ *         name: endDate
+ *         schema:
+ *           type: string
+ *           format: date-time
+ *         description: Inclusive upper timestamp bound (ISO 8601)
  *     responses:
  *       200:
  *         description: Recent audit activity

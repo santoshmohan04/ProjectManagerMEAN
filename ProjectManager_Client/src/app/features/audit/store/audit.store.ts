@@ -131,7 +131,9 @@ export const AuditStore = signalStore(
               params.startDate = dateRange.startDate.toISOString();
             }
             if (dateRange.endDate) {
-              params.endDate = dateRange.endDate.toISOString();
+              const inclusiveEndDate = new Date(dateRange.endDate);
+              inclusiveEndDate.setHours(23, 59, 59, 999);
+              params.endDate = inclusiveEndDate.toISOString();
             }
 
             return auditService.getEntityHistory(entityType, entityId, params).pipe(
@@ -179,7 +181,9 @@ export const AuditStore = signalStore(
               params.startDate = dateRange.startDate.toISOString();
             }
             if (dateRange.endDate) {
-              params.endDate = dateRange.endDate.toISOString();
+              const inclusiveEndDate = new Date(dateRange.endDate);
+              inclusiveEndDate.setHours(23, 59, 59, 999);
+              params.endDate = inclusiveEndDate.toISOString();
             }
 
             return auditService.getUserActivity(userId, params).pipe(
@@ -241,6 +245,11 @@ export const AuditStore = signalStore(
           dateRange: { startDate, endDate },
           pagination: { ...store.pagination(), currentPage: 1 },
         });
+        const entityType = store.entityType();
+        const entityId = store.entityId();
+        const userId = store.userId();
+        if (entityType && entityId) this.loadEntityHistory({ entityType, entityId });
+        if (userId) this.loadUserActivity(userId);
       },
 
       // Clear date range filter
@@ -249,6 +258,11 @@ export const AuditStore = signalStore(
           dateRange: { startDate: null, endDate: null },
           pagination: { ...store.pagination(), currentPage: 1 },
         });
+        const entityType = store.entityType();
+        const entityId = store.entityId();
+        const userId = store.userId();
+        if (entityType && entityId) this.loadEntityHistory({ entityType, entityId });
+        if (userId) this.loadUserActivity(userId);
       },
 
       // Set page
