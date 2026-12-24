@@ -211,6 +211,46 @@ const swaggerOptions = {
 
 const swaggerSpec = swaggerJsdoc(swaggerOptions);
 
+// A friendly landing page for developers opening the API host in a browser.
+app.get('/', (_req, res) => {
+  res.type('html').send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>Project Manager API</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#131c30;--line:#26344d;--muted:#a7b4c9;--ink:#f4f7fb;--accent:#72e0c0;--blue:#91b8ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#25436b 0,transparent 45%),var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    main{width:min(1060px,calc(100% - 40px));margin:0 auto;padding:64px 0 48px}.top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}.mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid #41627c;border-radius:11px;color:var(--accent);font-weight:800}
+    .hero{padding:60px 0 38px;max-width:760px}.eyebrow{color:var(--accent);font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(40px,7vw,68px);letter-spacing:-.055em;line-height:1.06;margin:14px 0 18px}p{color:var(--muted);margin:0}.hero p{font-size:18px;max-width:650px}.status{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:8px 13px;border:1px solid #285744;border-radius:99px;background:#12291f;color:#c5f5df;font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#57dfa1;box-shadow:0 0 14px #57dfa1}
+    .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:16px}.card{background:linear-gradient(145deg,#172238,#111a2c);border:1px solid var(--line);border-radius:18px;padding:25px}.card h2{font-size:18px;margin:0 0 5px}.card>p{font-size:14px;margin-bottom:20px}.routes{display:grid;gap:9px}.route{display:flex;align-items:center;gap:11px;padding:10px 12px;background:#0d1526;border:1px solid #1d2a40;border-radius:10px;font-size:14px}.method{width:50px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.05em;color:#14241d;background:var(--accent);padding:3px 5px;border-radius:5px}.path{color:#e8effb;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}.note{color:var(--muted);font-size:12px;margin-left:auto}.steps{display:grid;gap:17px}.step{display:grid;grid-template-columns:29px 1fr;gap:11px}.num{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#21344b;color:var(--blue);font-size:12px;font-weight:750}.step b{display:block;font-size:14px}.step span{display:block;color:var(--muted);font-size:13px;margin-top:1px}code{color:#c5dcff;background:#0b1425;padding:2px 5px;border-radius:5px;font-size:.9em}.footer{display:flex;gap:16px;flex-wrap:wrap;margin-top:17px;padding:19px 23px;border:1px solid var(--line);border-radius:15px;background:#111a2b}.footer a{color:#a8c8ff;text-decoration:none;font-size:14px}.footer a:hover{text-decoration:underline}.footer span{color:var(--muted);font-size:14px;margin-right:auto}
+    @media(max-width:720px){main{padding-top:28px}.hero{padding:42px 0 28px}.grid{grid-template-columns:1fr}.card{padding:20px}.note{display:none}.footer{gap:12px}.footer span{flex-basis:100%}}
+  </style>
+</head>
+<body><main>
+  <div class="top"><div class="mark">PM</div><span>PROJECT MANAGER <span style="color:#61708a">/</span> DEVELOPER API</span></div>
+  <section class="hero"><div class="eyebrow">Backend service · Port ${config.port}</div><h1>Your project workspace,<br>ready to connect.</h1><p>This API powers project planning, task tracking, team access, and activity history. Use the guide below to connect a client or explore the available endpoints.</p><div class="status"><i class="dot"></i> API server is running</div></section>
+  <section class="grid">
+    <article class="card"><h2>API areas</h2><p>Requests use JSON. Protected endpoints require a bearer token from login.</p><div class="routes">
+      <div class="route"><span class="method">POST</span><span class="path">/auth/login</span><span class="note">Get access token</span></div>
+      <div class="route"><span class="method">POST</span><span class="path">/auth/register</span><span class="note">Create an account</span></div>
+      <div class="route"><span class="method">GET</span><span class="path">/projects</span><span class="note">Projects</span></div>
+      <div class="route"><span class="method">GET</span><span class="path">/tasks</span><span class="note">Tasks</span></div>
+      <div class="route"><span class="method">GET</span><span class="path">/users</span><span class="note">Team members</span></div>
+      <div class="route"><span class="method">GET</span><span class="path">/dashboard/overview</span><span class="note">Dashboard metrics</span></div>
+      <div class="route"><span class="method">GET</span><span class="path">/audit/recent</span><span class="note">Recent activity</span></div>
+    </div></article>
+    <article class="card"><h2>Get started</h2><p>A quick path from a running server to your first API request.</p><div class="steps">
+      <div class="step"><div class="num">1</div><div><b>Connect MongoDB</b><span>Set <code>MONGODB_CONNECTION_STRING</code>; local default is <code>mongodb://localhost:27017/projectmanager</code>.</span></div></div>
+      <div class="step"><div class="num">2</div><div><b>Sign in</b><span>Send <code>POST /auth/login</code> with your email and password.</span></div></div>
+      <div class="step"><div class="num">3</div><div><b>Authorize requests</b><span>Pass the returned token as <code>Authorization: Bearer &lt;token&gt;</code>.</span></div></div>
+      <div class="step"><div class="num">4</div><div><b>Explore the API</b><span>Use the endpoint reference for request bodies, filters, and response shapes.</span></div></div>
+    </div></article>
+  </section>
+  <nav class="footer" aria-label="Developer resources"><span>Developer resources</span><a href="/api-docs">Interactive API explorer</a></nav>
+</main></body></html>`);
+});
+
 // Routes
 app.use('/auth', authRoutes);
 app.use('/users', authenticate, userRoutes);
@@ -219,7 +259,7 @@ app.use('/tasks', authenticate, taskRoutes);
 app.use('/dashboard', authenticate, dashboardRoutes);
 app.use('/audit', authenticate, auditRoutes);
 app.use('/test', authenticate, testRoutes);
-// app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Error handling
 app.use(notFoundHandler);

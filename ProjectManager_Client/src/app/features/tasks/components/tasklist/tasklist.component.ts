@@ -222,7 +222,6 @@ export class TasklistComponent implements OnInit, AfterViewInit {
 
   private _filter(value: string | Project): Project[] {
     const projects = this.projects();
-    // Add null check to prevent "filter is not a function" error
     if (!projects || !Array.isArray(projects)) {
       return [];
     }
@@ -231,12 +230,14 @@ export class TasklistComponent implements OnInit, AfterViewInit {
     if (typeof value === 'string') {
       filterValue = value.toLowerCase();
     } else if (value && typeof value === 'object') {
-      filterValue = value.Project?.toLowerCase() ?? '';
+      filterValue = (value.Project ?? value.name ?? '').toLowerCase();
     }
 
-    return projects.filter((option) =>
-      option.Project.toLowerCase().includes(filterValue)
-    );
+    return projects.filter((option) => {
+      const projectName = option?.Project ?? option?.name;
+      return typeof projectName === 'string' &&
+        projectName.toLowerCase().includes(filterValue);
+    });
   }
 
   ngAfterViewInit() {
@@ -245,7 +246,7 @@ export class TasklistComponent implements OnInit, AfterViewInit {
   }
 
   displayProjectFn(project: Project): string {
-    return project && project.Project ? project.Project : '';
+    return project?.Project ?? project?.name ?? '';
   }
 
   applyFilter(event: Event) {
